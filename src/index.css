@@ -1,0 +1,542 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Flight Itinerary Generator - Design System */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Purple-Blue Theme */
+    --primary: 246 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 50% 95%;
+    --secondary-foreground: 246 80% 40%;
+
+    --muted: 270 30% 96%;
+    --muted-foreground: 246 20% 45%;
+
+    --accent: 280 70% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 246 30% 90%;
+    --input: 246 30% 90%;
+    --ring: 246 80% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradient colors */
+    --gradient-start: 246 80% 60%;
+    --gradient-end: 280 70% 55%;
+    
+    /* Flight theme colors */
+    --flight-blue: 217 91% 60%;
+    --flight-blue-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 246 80% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 30% 15%;
+    --secondary-foreground: 246 60% 80%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 10% 65%;
+
+    --accent: 280 60% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 246 80% 65%;
+
+    --gradient-start: 246 80% 65%;
+    --gradient-end: 280 60% 55%;
+    
+    --flight-blue: 217 91% 65%;
+    --flight-blue-foreground: 0 0% 100%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Main gradient background */
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+}
+
+/* Glassmorphism card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass-card {
+  background: rgba(30, 30, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Form section header gradient */
+.form-section-header {
+  background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+}
+
+/* Trip type toggle */
+.trip-type-toggle {
+  @apply inline-flex bg-muted rounded-xl p-1 gap-1;
+}
+
+.trip-type-btn {
+  @apply px-6 py-3 border-none bg-transparent rounded-lg font-semibold cursor-pointer transition-all duration-300 text-muted-foreground;
+}
+
+.trip-type-btn.active {
+  background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+  @apply text-white shadow-lg;
+}
+
+/* Flight type toggle */
+.flight-type-toggle {
+  @apply inline-flex bg-muted rounded-lg p-0.5 gap-0.5;
+}
+
+.flight-type-btn {
+  @apply px-4 py-2 border-none bg-transparent rounded-md font-medium cursor-pointer transition-all duration-200 text-muted-foreground text-sm;
+}
+
+.flight-type-btn.active {
+  @apply bg-background text-foreground shadow-sm;
+}
+
+/* Swap button */
+.swap-btn {
+  @apply bg-background border-2 border-primary text-primary w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300;
+}
+
+.swap-btn:hover {
+  @apply bg-primary text-white;
+  transform: rotate(180deg);
+}
+
+/* Print-ready A4/Letter page */
+#a4-page {
+  background: white;
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.5in 0.4in;
+  margin: 0.5rem auto;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  outline: none !important;
+  box-sizing: border-box;
+}
+
+.background-graphic {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="100%" height="100%"><path fill-opacity="0.03" fill="%233b82f6" d="M1133 441.5c0 124-101.5 225.5-225.5 225.5S682 565.5 682 441.5s101.5-225.5 225.5-225.5S1133 317.5 1133 441.5zM307 441.5c0 124-101.5 225.5-225.5 225.5S-144 565.5-144 441.5s101.5-225.5 225.5-225.5S307 317.5 307 441.5z M1440 810V0H0v810h1440z M1133 441.5c0 124-101.5 225.5-225.5 225.5S682 565.5 682 441.5s101.5-225.5 225.5-225.5S1133 317.5 1133 441.5z M307 441.5c0 124-101.5 225.5-225.5 225.5S-144 565.5-144 441.5s101.5-225.5 225.5-225.5S307 317.5 307 441.5z M1322 284c0 124-101.5 225.5-225.5 225.5S871 408 871 284s101.5-225.5 225.5-225.5S1322 160 1322 284z M496 284c0 124-101.5 225.5-225.5 225.5S45 408 45 284s101.5-225.5 225.5-225.5S496 160 496 284z M1322 610c0 124-101.5 225.5-225.5 225.5S871 734 871 610s101.5-225.5 225.5-225.5S1322 486 1322 610z M496 610c0 124-101.5 225.5-225.5 225.5S45 734 45 610s101.5-225.5 225.5-225.5S496 486 496 610z"></path></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex-grow: 1;
+}
+
+/* Loading animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #a4-page {
+    width: calc(100vw - 2rem) !important;
+    max-width: calc(100vw - 2rem) !important;
+    margin: 0.5rem auto !important;
+    padding: 1rem 0.75rem !important;
+    min-height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+  
+  .gradient-bg {
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #a4-page {
+    width: calc(100vw - 1rem) !important;
+    max-width: calc(100vw - 1rem) !important;
+    margin: 0.5rem auto !important;
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.875rem !important;
+    box-sizing: border-box !important;
+  }
+  
+  .ticket-header {
+    font-size: 1.25rem !important;
+  }
+  
+  .flight-time {
+    font-size: 1.125rem !important;
+  }
+  
+  .airport-code {
+    font-size: 0.875rem !important;
+  }
+  
+  .grid-cols-\[1fr_1\.2fr_1fr\] {
+    grid-template-columns: 1fr 1fr 1fr !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.2in;
+  }
+
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+    font-size: 8pt !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #a4-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0.4in 0.3in !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    font-size: 7pt !important;
+    page-break-after: always;
+    box-sizing: border-box !important;
+  }
+
+  .background-graphic {
+    opacity: 0.3 !important;
+  }
+
+  .page-break {
+    page-break-before: always;
+    page-break-inside: avoid;
+  }
+
+  .content-wrapper {
+    display: block !important;
+    border: none !important;
+    outline: none !important;
+  }
+
+  .main-content {
+    page-break-inside: avoid;
+    border: none !important;
+    outline: none !important;
+  }
+
+  /* Remove any potential borders from all elements */
+  * {
+    border: none !important;
+    outline: none !important;
+  }
+
+  /* Compact print styles */
+  .ticket-header {
+    font-size: 18pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .flight-time {
+    font-size: 14pt !important;
+  }
+
+  .airport-code {
+    font-size: 12pt !important;
+  }
+
+  .passenger-section {
+    margin-top: 12pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .fare-section {
+    font-size: 8pt !important;
+    padding: 4pt !important;
+  }
+
+  .important-info {
+    font-size: 6pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .layover-info {
+    margin: 8pt 0 !important;
+    padding: 4pt !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Authentic ticket styling */
+.ticket-header {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove any potential borders from ticket elements */
+.content-wrapper,
+.main-content,
+#a4-page,
+.ticket-header,
+.flight-time,
+.airport-code {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Ensure content doesn't overflow */
+.content-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Fix text overflow issues */
+.text-xs, .text-sm, .text-base, .text-lg, .text-xl, .text-2xl, .text-3xl {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Ensure grid doesn't overflow */
+.grid {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure mobile viewport fits properly */
+@media (max-width: 768px) {
+  .min-h-screen {
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Prevent horizontal overflow */
+  * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 320px) {
+  #a4-page {
+    width: calc(100vw - 0.5rem) !important;
+    max-width: calc(100vw - 0.5rem) !important;
+    margin: 0.25rem auto !important;
+    padding: 0.5rem 0.375rem !important;
+    font-size: 0.8125rem !important;
+    box-sizing: border-box !important;
+  }
+  
+  .ticket-header {
+    font-size: 1.125rem !important;
+  }
+  
+  .flight-time {
+    font-size: 1rem !important;
+  }
+  
+  .airport-code {
+    font-size: 0.8125rem !important;
+  }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  #a4-page {
+    width: calc(100vw - 2rem) !important;
+    max-width: calc(100vw - 2rem) !important;
+    margin: 0.5rem auto !important;
+    padding: 1rem 0.75rem !important;
+    min-height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+  
+  .ticket-header {
+    font-size: 1.5rem !important;
+  }
+  
+  .flight-time {
+    font-size: 1.25rem !important;
+  }
+  
+  .airport-code {
+    font-size: 1rem !important;
+  }
+  
+  .gradient-bg {
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #a4-page {
+    width: calc(100vw - 1rem) !important;
+    max-width: calc(100vw - 1rem) !important;
+    margin: 0.5rem auto !important;
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.875rem !important;
+    box-sizing: border-box !important;
+  }
+  
+  .ticket-header {
+    font-size: 1.25rem !important;
+  }
+  
+  .flight-time {
+    font-size: 1.125rem !important;
+  }
+  
+  .airport-code {
+    font-size: 0.875rem !important;
+  }
+  
+  .grid-cols-\[1fr_1\.2fr_1fr\] {
+    grid-template-columns: 1fr 1fr 1fr !important;
+  }
+}
